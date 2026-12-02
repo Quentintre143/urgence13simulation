@@ -11,7 +11,7 @@
     <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800;900&family=Outfit:wght@600;700;800;900&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Manrope:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
     
     <!-- FontAwesome Icons -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
@@ -191,8 +191,9 @@
             background: rgba(0,38,100,0.05) !important;
         }
     </style>
+    <link rel="stylesheet" href="v2.css">
 </head>
-<body class="font-sans antialiased sunset-bg min-h-screen flex flex-col justify-between">
+<body class="font-sans antialiased sunset-bg min-h-screen flex flex-col justify-between has-floating-audio">
 
     <!-- Notification Toast -->
     <div id="toast" class="fixed bottom-6 right-6 z-50 transform translate-y-20 opacity-0 transition-all duration-300 pointer-events-none">
@@ -206,21 +207,21 @@
     </div>
 
     <!-- Navigation Bar -->
-    <header class="sticky top-0 z-40 px-4 lg:px-8 py-4">
-        <div class="max-w-6xl mx-auto glass-card rounded-2xl px-6 py-4 flex items-center justify-between shadow-xl">
-            <a href="#" class="flex items-center gap-3">
-                <div class="w-12 h-12 rounded-xl sunset-btn flex items-center justify-center font-display font-black text-white text-2xl shadow-lg">
+    <header class="site-header sticky top-0 z-40 px-4 lg:px-8 py-4">
+        <div class="site-nav-frame max-w-6xl mx-auto glass-card rounded-2xl px-6 py-4 flex items-center justify-between shadow-xl">
+            <a href="#accueil" class="site-brand flex items-center gap-3">
+                <div class="site-brand-mark w-12 h-12 rounded-xl sunset-btn flex items-center justify-center font-display font-black text-white text-2xl shadow-lg">
                     13
                 </div>
                 <div class="flex flex-col">
-                    <span class="font-display font-black text-xl tracking-wide text-white">
+                    <span class="site-brand-name font-display font-black text-xl tracking-wide text-white">
                         URGENCE 13
                     </span>
-                    <span class="text-xs text-sunset-coral font-bold uppercase tracking-widest">Simulation</span>
+                    <span class="site-brand-sub text-xs text-sunset-coral font-bold uppercase tracking-widest">Simulation</span>
                 </div>
             </a>
 
-            <nav class="hidden md:flex items-center gap-2">
+            <nav id="siteNav" aria-label="Navigation principale" class="site-navigation hidden md:flex items-center gap-2">
                 <a href="#galerie" class="px-4 py-2 text-sm font-bold text-gray-100 hover:text-sunset-coral transition-colors">Galerie</a>
                 <a href="#factions" class="px-4 py-2 text-sm font-bold text-gray-100 hover:text-sunset-coral transition-colors">Métiers</a>
                 <a href="#temoignages" class="px-4 py-2 text-sm font-bold text-gray-100 hover:text-sunset-coral transition-colors">Avis</a>
@@ -229,8 +230,12 @@
                 <a href="#dons" class="px-4 py-2 text-sm font-bold text-gray-100 hover:text-sunset-coral transition-colors"><i class="fa-solid fa-heart mr-1"></i> Dons</a>
                 <a href="#formulaire-wl" class="px-4 py-2 text-sm font-bold text-sunset-gold hover:text-white transition-colors"><i class="fa-solid fa-pen-to-square mr-1"></i> Formulaire WL</a>
             </nav>
+            <button id="navToggle" class="nav-toggle" type="button" aria-controls="siteNav" aria-expanded="false" aria-label="Ouvrir le menu">
+                <i class="fa-solid fa-bars" aria-hidden="true"></i>
+            </button>
 
-            <a href="https://discord.gg/jNGzPgncm3" target="_blank" rel="noopener" class="px-5 py-2.5 rounded-xl sunset-btn text-white font-display font-black text-sm uppercase tracking-wider flex items-center gap-2 shadow-lg">
+
+            <a href="https://discord.gg/jNGzPgncm3" target="_blank" rel="noopener" class="site-discord px-5 py-2.5 rounded-xl sunset-btn text-white font-display font-black text-sm uppercase tracking-wider flex items-center gap-2 shadow-lg">
                 <i class="fa-brands fa-discord text-base"></i> Discord
             </a>
         </div>
@@ -239,29 +244,24 @@
     <!-- Main Content -->
     <main class="flex-grow">
         
-        <!-- Hero Section -->
-        <section class="max-w-6xl mx-auto px-4 lg:px-8 pt-12 pb-16 text-center reveal">
-            <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full glass-card border-sunset-coral text-xs font-black text-sunset-coral uppercase tracking-widest mb-6">
-                <i class="fa-solid fa-lock text-sunset-gold"></i> ACCÈS SUR WHITELIST DISCORD
-            </div>
-
-            <h1 class="font-display font-black text-5xl sm:text-6xl lg:text-7xl tracking-tight leading-tight text-white mb-6">
-                URGENCE 13 SIMULATION<br>
-                <span class="sunset-gradient-text"></span>
-            </h1>
-
-            <p class="text-lg sm:text-xl text-gray-100 max-w-3xl mx-auto font-medium leading-relaxed mb-8">
-                Plongez au cœur d'une simulation Roleplay ultra-réaliste basée sur la région de la Provence. Remplissez votre dossier de Whitelist en bas de page et rejoignez le Discord officiel pour débuter votre aventure.
-            </p>
-
-            <div class="flex flex-wrap items-center justify-center gap-4">
-                <a href="#formulaire-wl" class="px-8 py-4 rounded-xl sunset-btn text-white font-display font-black text-base uppercase tracking-wider shadow-xl flex items-center gap-2">
-                    <i class="fa-solid fa-file-pen"></i> Remplir la Whitelist
-                </a>
-
-                <a href="https://discord.gg/jNGzPgncm3" target="_blank" rel="noopener" class="px-8 py-4 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-display font-black text-base uppercase tracking-wider shadow-xl flex items-center gap-2 border border-indigo-400/40">
-                    <i class="fa-brands fa-discord text-xl"></i> Rejoindre le Discord
-                </a>
+        <!-- Hero V2 — Provence, Méditerranée et accès WL -->
+        <section id="accueil" class="hero-v2 reveal" aria-labelledby="hero-title">
+            <h1 id="hero-title" class="sr-only">Urgence 13 Simulation — Roleplay en Provence</h1>
+            <img class="hero-brand-image" src="assets/urgence13-header.webp" alt="Urgence 13 Simulation, Marseille au coucher du soleil">
+            <div class="hero-content">
+                <p class="hero-kicker">Marseille · Provence · Simulation</p>
+                <p class="hero-copy">
+                    Plongez au cœur d'une simulation Roleplay ultra-réaliste basée sur la région de la Provence. Remplissez votre dossier de Whitelist en bas de page et rejoignez le Discord officiel pour débuter votre aventure.
+                </p>
+                <div class="hero-actions">
+                    <a href="#formulaire-wl" class="sunset-btn text-white font-display font-black uppercase tracking-wider shadow-xl flex items-center gap-2">
+                        <i class="fa-solid fa-file-pen" aria-hidden="true"></i> Remplir la Whitelist
+                    </a>
+                    <a href="https://discord.gg/jNGzPgncm3" target="_blank" rel="noopener" class="bg-indigo-600 hover:bg-indigo-700 text-white font-display font-black uppercase tracking-wider shadow-xl flex items-center gap-2 border border-indigo-400/40">
+                        <i class="fa-brands fa-discord text-xl" aria-hidden="true"></i> Rejoindre le Discord
+                    </a>
+                </div>
+                <p class="hero-caption"><i class="fa-solid fa-location-dot" aria-hidden="true"></i> La simulation, version Provence</p>
             </div>
         </section>
 
@@ -293,7 +293,7 @@
                 <p class="text-sm text-gray-300 mt-2">Restez informé des dernières mises à jour, événements et annonces officielles.</p>
             </div>
 
-            <div class="grid md:grid-cols-3 gap-6">
+            <div class="grid md:grid-cols-2 gap-6">
                 <div class="glass-card rounded-3xl overflow-hidden border border-white/15 flex flex-col justify-between hover:border-sunset-coral transition-all duration-300 shadow-xl group">
                     <div class="h-48 overflow-hidden relative border-b border-white/10">
                         <img src="image/bmpm1.png" alt="Mise à jour" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
@@ -309,6 +309,30 @@
                             <h3 class="font-display font-black text-xl text-white">🪪 Les demandes de cartes d’identité sont ouvertes</h3>
                             <p class="text-xs text-gray-200 leading-relaxed font-medium">
                                 Les service de la mairie sont au travaille pour repondre a vos demandes Remplissez votre carte d'inteité en bas de page !
+                            </p>
+                        </div>
+                        <div class="pt-4 border-t border-white/10 flex items-center justify-between text-xs">
+                            <span class="text-gray-400 font-semibold"><i class="fa-solid fa-user-shield mr-1 text-sunset-gold"></i> Staff Urgence 13</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="glass-card rounded-3xl overflow-hidden border border-white/15 flex flex-col shadow-xl group">
+                    <div class="h-48 relative overflow-hidden border-b border-white/10 flex items-center justify-center" style="background: radial-gradient(circle at 75% 20%, rgba(239,198,139,.3), transparent 35%), linear-gradient(135deg,#142227,#25343a 60%,#7f4c43);">
+                        <div class="text-center">
+                            <div class="w-16 h-16 mx-auto mb-3 rounded-2xl border border-white/20 bg-white/10 backdrop-blur-md flex items-center justify-center">
+                                <i class="fa-solid fa-globe text-2xl text-sunset-gold" aria-hidden="true"></i>
+                            </div>
+                            <span class="bg-sunset-coral/90 backdrop-blur-md text-white text-xs font-extrabold px-3 py-1 rounded-full border border-sunset-coral/40 shadow-lg">V2 du site</span>
+                        </div>
+                    </div>
+                    <div class="p-6 flex-grow flex flex-col justify-between space-y-4">
+                        <div class="space-y-2">
+                            <div class="flex items-center justify-between text-xs text-gray-400 font-semibold mb-1">
+                                <span><i class="fa-regular fa-calendar mr-1"></i> 02/12/2026</span>
+                            </div>
+                            <h3 class="font-display font-black text-xl text-white">La V2 du site est prête</h3>
+                            <p class="text-xs text-gray-200 leading-relaxed font-medium">
+                                Une présentation repensée, plus lisible sur ordinateur et mobile, dans l’esprit du coucher de soleil provençal. Les fonctionnalités et accès existants sont conservés.
                             </p>
                         </div>
                         <div class="pt-4 border-t border-white/10 flex items-center justify-between text-xs">
@@ -891,6 +915,37 @@
         </section>
     </main>
 
+    <div class="site-audio-player" id="siteAudioPlayer" role="group" aria-label="Lecteur musical — Hometown de French 79">
+        <audio id="siteMusic" src="assets/french79-hometown.mp3" preload="metadata"></audio>
+        <div class="audio-cover" aria-hidden="true">
+            <span>13</span>
+            <i class="fa-solid fa-wave-square"></i>
+        </div>
+        <div class="audio-content">
+            <div class="audio-track-meta">
+                <div class="audio-track-copy">
+                    <span class="audio-track-title">Hometown</span>
+                    <span class="audio-track-artist">French 79</span>
+                </div>
+                <button class="audio-play-button" id="audioPlayButton" type="button" aria-label="Lire Hometown" aria-pressed="false">
+                    <i class="fa-solid fa-play" aria-hidden="true"></i>
+                </button>
+            </div>
+            <div class="audio-controls">
+                <div class="audio-timeline">
+                    <span class="audio-time" id="audioCurrentTime" aria-hidden="true">0:00</span>
+                    <input class="audio-range" id="audioSeek" type="range" min="0" max="100" step="0.1" value="0" aria-label="Position de lecture">
+                    <span class="audio-time" id="audioDuration" aria-hidden="true">--:--</span>
+                </div>
+                <div class="audio-volume">
+                    <i class="fa-solid fa-volume-low" aria-hidden="true"></i>
+                    <input id="audioVolume" type="range" min="0" max="1" step="0.01" value="0.2" aria-label="Volume — réglé bas par défaut">
+                </div>
+            </div>
+            <p class="audio-status" id="audioStatus" aria-live="polite">Lecture à la demande · volume doux par défaut</p>
+        </div>
+    </div>
+
     <!-- Footer -->
     <footer class="border-t border-white/10 py-8 px-4 text-center mt-12 bg-[#08050e]">
         <div class="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-6">
@@ -1254,6 +1309,131 @@
             submitBtn.disabled = false;
             submitBtn.innerHTML = '<i class="fa-solid fa-paper-plane"></i> Envoyer ma Candidature Whitelist';
         }
+    </script>
+
+    <script>
+        (() => {
+            const audio = document.getElementById('siteMusic');
+            const player = document.getElementById('siteAudioPlayer');
+            const playButton = document.getElementById('audioPlayButton');
+            const playIcon = playButton?.querySelector('i');
+            const seek = document.getElementById('audioSeek');
+            const volume = document.getElementById('audioVolume');
+            const currentTime = document.getElementById('audioCurrentTime');
+            const duration = document.getElementById('audioDuration');
+            const status = document.getElementById('audioStatus');
+            if (!audio || !player || !playButton || !playIcon || !seek || !volume || !currentTime || !duration || !status) return;
+
+            audio.volume = Number(volume.value);
+            const formatTime = (seconds) => {
+                if (!Number.isFinite(seconds)) return '0:00';
+                const minutes = Math.floor(seconds / 60);
+                const remainder = String(Math.floor(seconds % 60)).padStart(2, '0');
+                return `${minutes}:${remainder}`;
+            };
+            let isSeeking = false;
+            const updateTimeline = () => {
+                if (Number.isFinite(audio.duration)) {
+                    seek.max = String(audio.duration);
+                    duration.textContent = formatTime(audio.duration);
+                }
+                if (!isSeeking) seek.value = String(audio.currentTime || 0);
+                currentTime.textContent = formatTime(audio.currentTime || 0);
+            };
+            const setPlaying = (playing) => {
+                player.classList.toggle('is-playing', playing);
+                playButton.setAttribute('aria-pressed', String(playing));
+                playButton.setAttribute('aria-label', playing ? 'Mettre Hometown en pause' : 'Lire Hometown');
+                playIcon.className = playing ? 'fa-solid fa-pause' : 'fa-solid fa-play';
+                if (playing) status.textContent = 'En lecture · ajustez le volume à votre confort';
+                else if (audio.ended) status.textContent = 'Morceau terminé · relancez pour réécouter';
+                else status.textContent = 'En pause · volume doux par défaut';
+            };
+
+            playButton.addEventListener('click', async () => {
+                if (!audio.paused) {
+                    audio.pause();
+                    return;
+                }
+                status.textContent = 'Chargement du morceau…';
+                try {
+                    await audio.play();
+                } catch {
+                    status.textContent = 'Lecture impossible. Vérifiez le fichier audio et réessayez.';
+                }
+            });
+            const finishSeeking = () => {
+                if (!Number.isFinite(audio.duration)) return;
+                audio.currentTime = Number(seek.value);
+                isSeeking = false;
+                updateTimeline();
+            };
+            seek.addEventListener('pointerdown', () => { isSeeking = true; });
+            seek.addEventListener('keydown', (event) => {
+                if (['ArrowLeft', 'ArrowRight', 'Home', 'End', 'PageUp', 'PageDown'].includes(event.key)) isSeeking = true;
+            });
+            seek.addEventListener('input', () => {
+                if (!Number.isFinite(audio.duration)) return;
+                isSeeking = true;
+                const targetTime = Math.max(0, Math.min(Number(seek.value), audio.duration));
+                audio.currentTime = targetTime;
+                currentTime.textContent = formatTime(targetTime);
+            });
+            seek.addEventListener('change', finishSeeking);
+            seek.addEventListener('pointerup', finishSeeking);
+            seek.addEventListener('pointercancel', finishSeeking);
+            volume.addEventListener('input', () => {
+                audio.volume = Number(volume.value);
+                status.textContent = `Volume : ${Math.round(audio.volume * 100)} %`;
+            });
+            audio.addEventListener('loadedmetadata', updateTimeline);
+            audio.addEventListener('durationchange', updateTimeline);
+            audio.addEventListener('timeupdate', updateTimeline);
+            audio.addEventListener('play', () => setPlaying(true));
+            audio.addEventListener('pause', () => setPlaying(false));
+            audio.addEventListener('ended', () => setPlaying(false));
+            audio.addEventListener('error', () => {
+                setPlaying(false);
+                status.textContent = 'Le fichier audio n’a pas pu être chargé.';
+            });
+
+            const attemptAutoplay = async () => {
+                status.textContent = 'Tentative de démarrage automatique…';
+                try {
+                    await audio.play();
+                } catch {
+                    status.textContent = 'Démarrage automatique bloqué par le navigateur · appuyez sur lecture';
+                }
+            };
+            attemptAutoplay();
+        })();
+    </script>
+
+    <script>
+        (() => {
+            const toggle = document.getElementById('navToggle');
+            const menu = document.getElementById('siteNav');
+            if (!toggle || !menu) return;
+            const closeMenu = () => {
+                menu.classList.remove('is-open');
+                toggle.setAttribute('aria-expanded', 'false');
+                toggle.setAttribute('aria-label', 'Ouvrir le menu');
+                toggle.innerHTML = '<i class="fa-solid fa-bars" aria-hidden="true"></i>';
+            };
+            toggle.addEventListener('click', () => {
+                const isOpen = menu.classList.toggle('is-open');
+                toggle.setAttribute('aria-expanded', String(isOpen));
+                toggle.setAttribute('aria-label', isOpen ? 'Fermer le menu' : 'Ouvrir le menu');
+                toggle.innerHTML = isOpen
+                    ? '<i class="fa-solid fa-xmark" aria-hidden="true"></i>'
+                    : '<i class="fa-solid fa-bars" aria-hidden="true"></i>';
+            });
+            menu.querySelectorAll('a').forEach(link => link.addEventListener('click', closeMenu));
+            document.addEventListener('keydown', event => { if (event.key === 'Escape') closeMenu(); });
+            document.addEventListener('click', event => {
+                if (!menu.contains(event.target) && !toggle.contains(event.target)) closeMenu();
+            });
+        })();
     </script>
 </body>
 </html>
